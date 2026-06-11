@@ -132,6 +132,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sf-inner label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--grey); margin-bottom: 3px; cursor: pointer; }
 .sf-inner input { width: 100%; font-size: 14px; font-weight: 500; color: var(--text); background: none; border: none; outline: none; font-family: var(--font); }
 .sf-inner input::placeholder { color: var(--grey); font-weight: 400; }
+.sf-dates-inner { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sf-date-part { flex: 1; min-width: 0; }
+.sf-date-part label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--grey); margin-bottom: 3px; }
+.sf-date-part input { width: 100%; font-size: 14px; font-weight: 500; color: var(--text); background: none; border: none; outline: none; font-family: var(--font); }
+.sf-date-sep { color: var(--grey-bd); font-size: 18px; flex-shrink: 0; margin-top: 6px; }
 .search-btn {
   padding: 0 28px; background: var(--blue); color: var(--white);
   font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;
@@ -614,7 +619,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
         <a class="mega-link">Silver — 10 nuits</a>
         <a class="mega-link">Gold — 30 nuits</a>
         <a class="mega-link">Platinum — 60 nuits</a>
-        <a class="mega-link">Diamond — 100 nuits</a>
+        <a class="mega-link">Diamond — 26 000 points</a>
       </div>
       <div>
         <p class="mega-group-title">Mon compte</p>
@@ -657,41 +662,41 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
     <div class="search-card">
       <div class="search-body">
-        <div class="sf" style="flex:1.5">
-          <span class="sf-icon">🔍</span>
+        <div class="sf" style="flex:2">
+          <span class="sf-icon">📍</span>
           <div class="sf-inner">
-            <label for="s-dest">Destination</label>
-            <input id="s-dest" type="text" placeholder="Ville, hôtel ou région…">
+            <label for="s-dest">Où allez-vous ?</label>
+            <input id="s-dest" type="text" placeholder="Explorez une destination, un hôtel…">
           </div>
         </div>
-        <div class="sf">
+        <div class="sf" style="flex:2">
           <span class="sf-icon">📅</span>
-          <div class="sf-inner">
-            <label for="s-in">Arrivée</label>
-            <input id="s-in" type="date">
+          <div class="sf-dates-inner">
+            <div class="sf-date-part">
+              <label for="s-in">Arrivée</label>
+              <input id="s-in" type="date">
+            </div>
+            <div class="sf-date-sep">→</div>
+            <div class="sf-date-part">
+              <label for="s-out">Départ</label>
+              <input id="s-out" type="date">
+            </div>
           </div>
         </div>
-        <div class="sf">
-          <span class="sf-icon">📅</span>
-          <div class="sf-inner">
-            <label for="s-out">Départ</label>
-            <input id="s-out" type="date">
-          </div>
-        </div>
-        <div class="sf" style="border-right:none">
+        <div class="sf" style="border-right:none;flex:1.4">
           <span class="sf-icon">👥</span>
           <div class="sf-inner">
-            <label>Voyageurs</label>
-            <input type="text" value="2 adultes · 1 chambre" readonly>
+            <label>Chambres &amp; Voyageurs</label>
+            <input type="text" value="1 chambre · 1 voyageur" readonly>
           </div>
         </div>
-        <button class="search-btn">🔍 Rechercher</button>
+        <button class="search-btn">Rechercher</button>
       </div>
       <div class="search-foot">
         <label class="sf-check"><input type="checkbox"> Payer avec mes points ALL</label>
+        <label class="sf-check"><input type="checkbox"> Chambre accessible</label>
         <a class="sf-lnk">Tarifs entreprise</a>
-        <a class="sf-lnk">Réservation de groupe</a>
-        <a class="sf-lnk">Chambre accessible</a>
+        <a class="sf-lnk">Réservation de groupe (8+ chambres)</a>
       </div>
     </div>
   </div>
@@ -1218,65 +1223,90 @@ function sendQ(t){inp.value=t;doSend();}
 
 /* ─── Réponses simulées basées sur le site Accor ─────────────── */
 function getReply(q){
+  const t=q.toLowerCase();
 
-  if(/annul|remboursement|rembours|cancel|remboursable/.test(q))
-    return{reply:`Voici les conditions d'annulation Accor :\n\n📌 Tarif Flexible\nAnnulation gratuite jusqu'à 24h avant l'arrivée. Remboursement intégral sous 5 à 10 jours ouvrés sur votre mode de paiement.\n\n📌 Tarif Semi-flexible\nAnnulation sans frais jusqu'à 72h avant l'arrivée. Au-delà : 1 nuit est facturée.\n\n📌 Tarif Non-remboursable\nAucune modification ni annulation possible. Le montant total est débité à la réservation.\n\n💡 Pour annuler : connectez-vous sur all.accor.com → Mes réservations → Annuler, ou appelez le 0825 883 883 (7h–22h).`,
-      sugs:['Modifier ma réservation','Politique no-show','Contacter le service client']};
+  // Annulation
+  if(/annul|remboursement|rembours|cancel|no.show/.test(t))
+    return{reply:`Voici les conditions d'annulation sur all.accor.com :\n\n📌 Tarif Flexible\nAnnulation gratuite avant l'arrivée, paiement à l'hôtel. Aucun frais si annulé dans les délais indiqués sur votre réservation.\n\n📌 Tarif Advance Saver (−10%)\nNon remboursable, non modifiable, non annulable. Réservation au moins 15 jours avant l'arrivée. Le montant total est débité à la réservation.\n\n📌 Tarif Membres\nSuit la politique d'annulation propre à chaque hôtel (visible sur la fiche hôtel).\n\n📌 Offre Famille (−50% 2ème chambre)\nAnnuler la 2ème chambre entraîne la perte de la remise famille sur l'ensemble de la réservation.\n\n💡 Pour annuler : all.accor.com → Mes réservations → Annuler`,
+      sugs:['Modifier ma réservation','Tarif Advance Saver','Contacter le service client']};
 
-  if(/modifi|changer|date|prolonger/.test(q)&&!/annul/.test(q))
-    return{reply:`Pour modifier une réservation Accor :\n\n✅ Tarif Flexible — modification possible jusqu'à 24h avant l'arrivée\n✅ Tarif Semi-flexible — modification jusqu'à 72h avant\n❌ Tarif Non-remboursable — aucune modification possible\n\nOù modifier :\n• 🌐 all.accor.com → Mes réservations\n• 📱 Application ALL (iOS / Android)\n• 📞 Service client : 0825 883 883\n\nMunissez-vous de votre numéro de réservation (format ACCOR-XXXXXXXX).`,
-      sugs:['Annuler une réservation','Politique d\'annulation','Contact service client']};
+  // Modification
+  if(/modifi|changer|date|prolonger/.test(t)&&!/annul/.test(t))
+    return{reply:`Pour modifier une réservation Accor :\n\n✅ Tarif Flexible — modification possible selon délai hôtel\n❌ Tarif Advance Saver — aucune modification possible\n✅ Tarif Membres — selon politique de l'hôtel\n\nCanaux disponibles :\n• 🌐 all.accor.com → Mes réservations\n• 📱 Application ALL (iOS / Android)\n• 📞 Service client : 0825 883 883 (7h–22h)\n\n💡 Munissez-vous de votre numéro de réservation.`,
+      sugs:['Annuler une réservation','Advance Saver conditions','Service client']};
 
-  if(/programme|points|fidélité|fidelite|all/.test(q)&&!/marque|ibis|novotel|hotel|gold|silver|platinum|diamond/.test(q))
-    return{reply:`Le programme ALL (Accor Live Limitless) est gratuit et récompense chaque séjour 🌟\n\n🎯 Gagner des points :\n• 1 € dépensé = 25 points ALL\n• Valables hébergement, restauration, spa et partenaires\n\n🏆 5 statuts selon vos nuits par an :\n• Classic (0 nuit) — Tarifs membres exclusifs\n• Silver (10 nuits) — Early check-in\n• Gold (30 nuits) — Petit-déjeuner offert + surclassement\n• Platinum (60 nuits) — Welcome drink + conciergerie\n• Diamond (100 nuits) — Suite garantie + lounge\n\n💳 Utiliser vos points : nuits gratuites, upgrades, cash back ou expériences.`,
-      sugs:['Avantages statut Gold','Comment gagner plus de points ?','Partenaires ALL']};
+  // Programme ALL général
+  if(/programme|points?|fidélité|fidelite|earn|gagner|utiliser|rédemption|redemption/.test(t)&&!/gold|silver|platinum|diamond|limitless|marque|ibis|novotel/.test(t))
+    return{reply:`Le programme ALL — Accor Live Limitless est gratuit à l'adhésion 🌟\n\n🏆 6 statuts :\n• Classic — dès l'adhésion (gratuit)\n• Silver — 10 nuits OU 2 000 points de statut\n• Gold — 30 nuits OU 7 000 points de statut\n• Platinum — 60 nuits OU 14 000 points de statut\n• Diamond — 26 000 points de statut\n• Limitless — sur invitation uniquement\n\n💰 Utiliser ses points (minimums) :\n• Séjour hôtel : 1 000 pts\n• Activités / concerts : 100 pts\n• Package luxe : 2 000 pts\n• Villa privée : 7 200 pts\n• Don à une association : 500 pts\n\n🤝 Partenaires : compagnies aériennes, Eurostar, location de voiture, lounges aéroport, Worklib, restaurants & bars Accor.`,
+      sugs:['Avantages statut Gold','Statut Silver','Partenaires ALL']};
 
-  if(/gold/.test(q))
-    return{reply:`Le statut Gold ALL s'obtient dès 30 nuits par an 💛\n\nAvantages inclus :\n• 🍳 Petit-déjeuner offert chaque matin (1 ou 2 personnes)\n• ⬆️ Surclassement selon disponibilité à l'arrivée\n• 🕐 Late check-out garanti jusqu'à 14h\n• 🛎️ Accès salon lounge dans les hôtels éligibles\n• 📞 Ligne prioritaire service client\n• 🎁 40% de bonus sur les points gagnés\n• 🎂 Cadeau de bienvenue offert le jour de votre anniversaire\n\nLe statut Gold est reconnu dans les 5 600+ hôtels Accor dans le monde.`,
-      sugs:['Passer au statut Platinum','Avantages programme ALL','Réserver avec mes points']};
+  // Gold
+  if(/\bgold\b/.test(t))
+    return{reply:`Statut Gold ALL — à partir de 30 nuits ou 7 000 points de statut 💛\n\nAvantages inclus (source all.accor.com) :\n• ✅ Disponibilité de chambre garantie\n• ⬆️ Surclassement de chambre\n• 🕗 Early check-in\n• 🥂 Welcome drink\n• ⭐ Priority Welcome\n• 📶 Wi-Fi Premium inclus\n• 💰 +48% de bonus sur les points gagnés\n• 🏷️ Tarif Membres exclusif\n\nValable dans les 5 600+ hôtels Accor dans le monde.`,
+      sugs:['Passer au Platinum','Statut Silver','Programme ALL']};
 
-  if(/platinum/.test(q))
-    return{reply:`Le statut Platinum ALL s'obtient dès 60 nuits par an 🥈\n\nAvantages (en plus du Gold) :\n• 🛎️ Conciergerie dédiée 24h/24\n• 🥂 Welcome drink à chaque arrivée\n• ⬆️ Surclassement prioritaire garanti\n• ✅ Garantie de chambre jusqu'à 18h\n• 💰 60% de bonus sur les points gagnés\n• 🌐 Accès réseau lounge international\n\nIdéal pour les grands voyageurs d'affaires.`,
+  // Platinum
+  if(/platinum/.test(t))
+    return{reply:`Statut Platinum ALL — à partir de 60 nuits ou 14 000 points de statut 🥈\n\nAvantages (en plus du Gold) :\n• 🕗 Early check-in ET late check-out garantis\n• 🏨 Suite Night Upgrades\n• 🛋️ Accès lounge\n• 📶 Wi-Fi Premium\n• 💰 +76% de bonus sur les points gagnés\n\nIdéal pour les grands voyageurs d'affaires.`,
       sugs:['Avantages Diamond','Avantages Gold','Programme ALL']};
 
-  if(/diamond/.test(q))
-    return{reply:`Le statut Diamond ALL est le niveau élite du programme, dès 100 nuits 💎\n\nAvantages exclusifs (en plus du Platinum) :\n• 🏰 Suite garantie dans les hôtels Luxury et Premium\n• 🚗 Transferts aéroport offerts (hôtels sélectionnés)\n• 🍾 Amenités VIP personnalisées à l'arrivée\n• 💳 Accès Priority Pass lounge aéroport\n• 🌐 Conciergerie mondiale personnelle 24h/24\n• 💰 80% de bonus sur les points gagnés\n\nMoins de 0,5% des membres ALL atteignent ce statut.`,
-      sugs:['Avantages Platinum','Programme ALL','Contacter la conciergerie']};
+  // Diamond
+  if(/diamond/.test(t))
+    return{reply:`Statut Diamond ALL — à partir de 26 000 points de statut 💎\n\nAvantages exclusifs (en plus du Platinum) :\n• 🍳 Petit-déjeuner gratuit les week-ends\n• 🍽️ Dining & Spa Rewards\n• 🎁 Statut Gold offert à une personne de votre choix\n• 💰 +100% de bonus sur les points gagnés (×2)\n• 📶 Wi-Fi Premium\n• 🏷️ Tarif Membres\n\nNote : le Diamond ne se compte plus en nuits mais en points de statut (≈ 400 € de dépenses = 1 000 pts).`,
+      sugs:['Avantages Platinum','Programme ALL','Statut Limitless']};
 
-  if(/silver/.test(q))
-    return{reply:`Le statut Silver ALL s'obtient dès 10 nuits par an 🥈\n\nAvantages :\n• 🕐 Early check-in selon disponibilité\n• 📞 Numéro dédié service client\n• 💰 15% de bonus sur les points gagnés\n• 🎁 Réductions sur les services à la carte\n\nC'est le premier statut de reconnaissance, parfait pour les voyageurs occasionnels.`,
-      sugs:['Passer au Gold','Programme ALL','Avantages Classic']};
+  // Silver
+  if(/silver/.test(t))
+    return{reply:`Statut Silver ALL — à partir de 10 nuits ou 2 000 points de statut 🥉\n\nAvantages :\n• 🥂 Welcome drink\n• ⭐ Priority Welcome\n• 🕓 Late check-out\n• 📶 Wi-Fi Premium\n• 💰 +24% de bonus sur les points gagnés\n• 🏷️ Tarif Membres\n\nPremier statut de reconnaissance, parfait pour les voyageurs occasionnels (à peu près 1 séjour/mois).`,
+      sugs:['Passer au Gold','Avantages Gold','Programme ALL']};
 
-  if(/ibis|novotel|mercure|sofitel|pullman|raffles|fairmont|marque|différence|budget/.test(q))
-    return{reply:`Accor regroupe 45+ marques en 5 segments :\n\n💎 Luxury — Raffles, Fairmont, Sofitel\nSuites somptueuses, services ultra-personnalisés, adresses iconiques.\n\n✨ Lifestyle — Mama Shelter, The Hoxton, 25hours\nDesign distinctif, atmosphère unique, ancrage urbain fort.\n\n⭐ Premium — Pullman, Mövenpick, Swissôtel\nConfort supérieur, équipements business, gastronomie soignée.\n\n🏨 Midscale — Novotel, Mercure, Tribe\nExcellent rapport qualité-prix, idéal famille ou business.\n\n💰 Economy — ibis, ibis budget, ibis Styles\n• ibis = standard mondial fiable partout dans le monde\n• ibis budget = prix minimum, l'essentiel\n• ibis Styles = budget avec design et petit-déjeuner inclus`,
-      sugs:['Marques Luxury','Différences ibis / Novotel','Programme ALL dans toutes les marques']};
+  // Limitless
+  if(/limitless/.test(t))
+    return{reply:`Statut Limitless ALL — sur invitation uniquement 👑\n\nLe niveau le plus exclusif du programme ALL.\n\nAvantages en plus du Diamond :\n• 🤵 Assistant personnel & conciergerie 24h/24\n• 🎁 Statut Platinum offert à une personne\n• 🔄 Transfert de points\n• Services sur-mesure dans chaque hôtel\n\nCe statut n'est pas accessible par les nuits ou les points — il est attribué par invitation uniquement par Accor.`,
+      sugs:['Avantages Diamond','Programme ALL','Contacter la conciergerie']};
 
-  if(/check.in|check.out|heure|arrivée|départ|arriver|partir/.test(q))
-    return{reply:`Horaires standards dans les hôtels Accor :\n\n🕒 Check-in : à partir de 15h00\n🕓 Check-out : avant 12h00\n\nOptions selon votre statut ALL :\n• Classic / Silver — Early check-in sous réserve de disponibilité\n• Gold — Late check-out garanti jusqu'à 14h\n• Platinum — Garanti jusqu'à 18h\n• Diamond — Horaires flexibles selon hôtel\n\n💡 Check-in en ligne disponible dès J-3 via l'app ALL ou all.accor.com → clé digitale sur mobile dans les hôtels compatibles.`,
-      sugs:['Statut Gold','Check-in en ligne','Late check-out']};
+  // Offres
+  if(/offre|promo|réduction|advance.saver|early.bird|famille|family|deal/.test(t))
+    return{reply:`Les offres actuelles sur all.accor.com :\n\n🏷️ Advance Saver (jusqu'à −10%)\nRéservez 15+ jours à l'avance. Non remboursable. Marques : ibis, Novotel, Mercure, Pullman, Mövenpick, Sofitel, MGallery…\n\n👨‍👩‍👧 Offre Famille — −50% sur la 2ème chambre\nPour enfant de 15 ans ou moins. Min 2 chambres. Non cumulable.\n\n⭐ Tarif Membres — jusqu'à −10%\nRéservé aux membres ALL, gratuit d'adhérer.\n\n🎯 Offre Guest Star — jusqu'à −25%\nAccès anticipé membres, offres et avantages spéciaux.\n\n4× Points — Nouveaux hôtels\nQuadruplez vos points dans les hôtels récemment ouverts.\n\n💡 Meilleur Prix Garanti sur le Tarif Flexible.`,
+      sugs:['Conditions Advance Saver','Offre Famille','Tarif Membres']};
 
-  if(/wifi|wi-fi|internet/.test(q))
-    return{reply:`Wi-Fi dans les hôtels Accor :\n\n📶 Wi-Fi gratuit inclus dans toutes les chambres et espaces communs.\n\nMembres ALL :\n• Connexion sans pub, sans interruption\n• Bande passante prioritaire (Gold et +)\n• Jusqu'à 5 appareils simultanés\n\n💼 Hôtels Premium et Luxury : Wi-Fi haut débit garanti (100 Mbps+) dans les chambres et salles de réunion.`,
-      sugs:['Équipements chambre','Statut Gold','Services inclus']};
+  // Marques
+  if(/ibis|novotel|mercure|sofitel|pullman|raffles|fairmont|mövenpick|mgallery|mama.shelter|hoxton|tribe|marque|segment|budget|luxe|luxury/.test(t))
+    return{reply:`Accor regroupe 45+ marques dans 5 segments :\n\n💎 Luxury — Raffles, Orient Express, Sofitel, Sofitel Legend, Banyan Tree, Fairmont, Emblems Collection, MGallery, Rixos, Onefinestay\n\n✨ Lifestyle (Ennismore) — 25hours Hotels, Mama Shelter, The Hoxton, SLS, Mondrian, Delano, Hyde, SO/\n\n⭐ Premium — Pullman, Mövenpick, Swissôtel, Grand Mercure, Mantis, Angsana\n\n🏨 Midscale — Novotel, Mercure, Handwritten Collection, TRIBE, Adagio\n\n💰 Economy — ibis, ibis Styles, ibis budget, JO&JOE, Greet, hotelF1\n• ibis = standard fiable mondial\n• ibis Styles = budget + design + petit-déj inclus\n• ibis budget = tarif minimum, l'essentiel`,
+      sugs:['Programme ALL toutes marques','Marques Luxury','Différence ibis / Novotel']};
 
-  if(/petit.dej|breakfast/.test(q))
-    return{reply:`Petit-déjeuner dans les hôtels Accor :\n\n🍳 Selon la marque :\n• ibis — Buffet à partir de 9 €\n• Novotel / Mercure — Buffet complet 15–22 €\n• Pullman / Sofitel — Brunch gastronomique 28–45 €\n• ibis Styles — Petit-déjeuner inclus dans le tarif\n\nMembres ALL :\n• Gold — Petit-déjeuner offert pour 1 personne\n• Platinum / Diamond — Offert pour 2 personnes\n\n💡 Peut être ajouté à la réservation jusqu'à la veille de l'arrivée sur all.accor.com.`,
-      sugs:['Avantages statut Gold','Restaurant sur place','Modifier ma réservation']};
+  // Check-in / check-out
+  if(/check.in|check.out|heure|arrival|départ|arriver|partir|late|early/.test(t))
+    return{reply:`Horaires standards dans les hôtels Accor :\n\n🕒 Check-in : à partir de 15h00\n🕓 Check-out : avant 12h00\n\nSelon votre statut ALL :\n• Classic — early check-in sous réserve de disponibilité\n• Silver — late check-out + Priority Welcome\n• Gold — early check-in garanti\n• Platinum — early check-in ET late check-out garantis\n• Diamond / Limitless — horaires flexibles\n\n💡 Check-in en ligne dès J-3 sur all.accor.com ou l'app ALL.`,
+      sugs:['Statut Gold','Statut Platinum','App ALL']};
 
-  if(/conseiller|humain|agent|personne|parler|assistance|aide|contact/.test(q))
-    return{reply:`Nos équipes sont disponibles pour vous aider 👋\n\n📞 France : 0825 883 883\nLundi–vendredi 7h–22h, week-ends 8h–20h\n\n🌍 International : +33 1 45 38 86 00\n\n💬 Chat en direct : all.accor.com → Centre d'aide\n\n📧 Formulaire en ligne : réponse sous 24–48h\n\n📱 Application ALL : rubrique "Aide" → chat 24h/24\n\nPour accélérer votre demande, munissez-vous de votre numéro de réservation.`,
-      sugs:['Annuler une réservation','Programme ALL','Centre d\'aide en ligne']};
+  // Wi-Fi
+  if(/wifi|wi-fi|internet|connexion/.test(t))
+    return{reply:`Wi-Fi dans les hôtels Accor :\n\n📶 Wi-Fi Premium inclus pour tous les membres ALL (Classic et +).\nConnexion sans publicité, sans interruption sur tous vos appareils.\n\n💡 Le Wi-Fi Premium est l'un des avantages inclus dès l'adhésion gratuite au programme ALL — même au statut Classic.\n\nDans les hôtels Premium & Luxury : haut débit garanti dans les chambres et salles de réunion.`,
+      sugs:['Rejoindre ALL gratuitement','Avantages Classic','Services hôtel']};
 
-  if(/réservation|réserver|booking/.test(q))
-    return{reply:`Pour gérer vos réservations Accor :\n\n🌐 all.accor.com → "Mes réservations"\n📱 Application ALL (iOS & Android)\n📞 0825 883 883 (7h–22h)\n\nActions disponibles :\n✅ Modifier les dates (selon tarif)\n✅ Annuler et se faire rembourser (tarif flexible)\n✅ Ajouter services : petit-déj, parking, spa\n✅ Demander préférences : étage, vue, lit king\n✅ Check-in en ligne dès J-3\n\n💡 Référence réservation au format : ACCOR-XXXXXXXX`,
-      sugs:['Annuler une réservation','Politique d\'annulation','Contact service client']};
+  // Petit-déjeuner
+  if(/petit.dej|breakfast|brunch/.test(t))
+    return{reply:`Petit-déjeuner dans les hôtels Accor :\n\n🍳 ibis Styles — petit-déjeuner inclus dans le tarif\n🍳 ibis / Novotel / Mercure — buffet en option\n🍳 Pullman / Sofitel — brunch gastronomique\n\nMembres ALL :\n• Diamond — petit-déjeuner gratuit les week-ends\n• Platinum / Diamond — gratuit pour 2 personnes (week-ends)\n\n💡 Peut s'ajouter à la réservation via all.accor.com ou l'app ALL.`,
+      sugs:['Statut Diamond','Statut Platinum','Modifier ma réservation']};
 
-  if(/parking|voiture|garage/.test(q))
-    return{reply:`Parking dans les hôtels Accor :\n\n🚗 La disponibilité varie selon l'hôtel :\n• Parking privé sécurisé (sur réservation)\n• Parking public partenaire à proximité\n• Service voiturier (hôtels Luxury/Premium)\n\nTarifs indicatifs :\n• ibis / Novotel — 10–25 €/nuit\n• Pullman / Sofitel — 25–50 €/nuit\n• Gratuit dans certains hôtels hors centres-villes\n\n💡 Réservez le parking à l'avance sur all.accor.com pour garantir une place, surtout en centre-ville.`,
-      sugs:['Modifier ma réservation','Services hôtel','Check-in en ligne']};
+  // Contact / assistance
+  if(/conseiller|humain|agent|personne|parler|assistance|aide|contact|téléphone/.test(t))
+    return{reply:`Contacter le service ALL Accor 👋\n\n📞 France : 0825 883 883\nLun–ven 7h–22h, week-ends 8h–20h\n\n🌍 International : +33 1 45 38 86 00\n\n💬 Chat en direct : all.accor.com → Aide\n📧 Formulaire : réponse sous 24–48h\n📱 App ALL → rubrique "Aide" → chat 24h/24\n\nMunissez-vous de votre numéro de réservation pour accélérer le traitement.`,
+      sugs:['Annuler une réservation','Programme ALL','Centre d\'aide']};
 
-  return{reply:`Merci pour votre question ! Je suis votre assistant ALL Accor, je peux vous aider sur :\n\n• 🏨 Réservations, modifications, annulations\n• ⭐ Programme ALL — points et statuts\n• 🏷️ Nos 45+ marques hôtelières\n• 🕐 Check-in/check-out et services\n• 📞 Contact et assistance\n\nComment puis-je vous aider précisément ?`,
-    sugs:['Annuler une réservation','Programme ALL','Nos marques','Statut Gold']};
+  // Réservation
+  if(/réservation|réserver|booking|book/.test(t))
+    return{reply:`Gérer vos réservations Accor :\n\n🌐 all.accor.com → Mes réservations\n📱 App ALL (iOS & Android)\n📞 0825 883 883 (7h–22h)\n\nActions disponibles :\n✅ Modifier les dates (Tarif Flexible)\n✅ Annuler avec remboursement (Tarif Flexible)\n❌ Modifier / annuler (Tarif Advance Saver)\n✅ Ajouter : petit-déj, parking, spa\n✅ Check-in en ligne dès J-3\n✅ Max 7 chambres par membre (3 via app)\n\n💡 Référence de réservation disponible dans l'e-mail de confirmation.`,
+      sugs:['Annuler une réservation','Conditions Advance Saver','Check-in en ligne']};
+
+  // Parking
+  if(/parking|voiture|garage|voiturier/.test(t))
+    return{reply:`Parking dans les hôtels Accor :\n\n🚗 Disponibilité variable selon l'hôtel.\n• Parking privé sécurisé (sur réservation)\n• Service voiturier dans les hôtels Luxury & Premium\n• Offres Park, Sleep & Fly / Park, Sleep & Go disponibles\n\n💡 Réservez à l'avance sur all.accor.com → rubrique "Parking" sur la fiche hôtel.`,
+      sugs:['Modifier ma réservation','Services hôtel','Réservation groupe']};
+
+  return{reply:`Bonjour ! Je suis l'assistant ALL Accor, disponible 24h/24. Je peux vous aider sur :\n\n• 🏨 Réservations, modifications, annulations\n• ⭐ Programme ALL — 6 statuts, points, avantages\n• 🏷️ Nos 45+ marques (Raffles, Sofitel, Novotel, ibis…)\n• 🕐 Check-in/check-out et services hôtel\n• 🎯 Offres et promotions en cours\n• 📞 Contact service client\n\nComment puis-je vous aider ?`,
+    sugs:['Programme ALL & statuts','Annuler une réservation','Nos marques','Offres en cours']};
 }
 </script>
 </body>

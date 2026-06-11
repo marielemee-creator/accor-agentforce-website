@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL — Accor Live Limitless | Réservez au meilleur prix</title>
+<style>
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:    #003B6E;   /* Brand blue ALL Accor */
+  --blue-h:  #002d55;
+  --blue-lt: #e8f0f8;
+  --red:     #D0021B;
+  --gold:    #C9A84C;
+  --text:    #1A1A1A;
+  --text-2:  #4A4A4A;
+  --grey:    #767676;
+  --grey-lt: #F5F4F0;
+  --grey-bd: #E0DFDB;
+  --white:   #FFFFFF;
+  --shadow:  0 2px 8px rgba(0,0,0,.1);
+  --shadow-h:0 6px 24px rgba(0,0,0,.16);
+  --r:       4px;
+  --r-md:    8px;
+  --r-lg:    12px;
+  --font:    'Helvetica Neue', Arial, sans-serif;
+}
+body { font-family: var(--font); color: var(--text); background: var(--white); font-size: 15px; line-height: 1.5; }
+ul { list-style: none; }
+button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 48px 0; }
+.sec-title { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 20px; letter-spacing: -.2px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.see-all { font-size: 13px; color: var(--blue); font-weight: 600; border-bottom: 1px solid var(--blue); padding-bottom: 1px; }
+.see-all:hover { opacity: .75; }
+
+/* ── Header ──────────────────────────────────────────────────── */
+.hdr {
+  position: sticky; top: 0; z-index: 2000;
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-bd);
+}
+.hdr-top {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  height: 68px; display: flex; align-items: center; gap: 0;
+}
+/* Logo */
+.logo-wrap { margin-right: 32px; flex-shrink: 0; }
+.logo {
+  width: 56px; height: 44px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--blue); border-radius: 3px; text-decoration: none;
+}
+.logo-top { font-size: 15px; font-weight: 900; color: var(--white); letter-spacing: 3px; line-height: 1; }
+.logo-bottom { font-size: 6px; font-weight: 500; color: rgba(255,255,255,.75); letter-spacing: 1.5px; margin-top: 3px; }
+/* Nav */
+.hdr-nav { flex: 1; display: flex; gap: 0; }
+.nav-item { position: relative; }
+.nav-btn {
+  padding: 0 14px; height: 68px; font-size: 14px; font-weight: 500; color: var(--text);
+  display: flex; align-items: center; gap: 5px; transition: color .15s;
+  border-bottom: 2px solid transparent; cursor: pointer;
+}
+.nav-btn:hover, .nav-btn.open { color: var(--blue); border-bottom-color: var(--blue); }
+.nav-chevron { font-size: 8px; margin-top: 1px; }
+/* Header right */
+.hdr-right { display: flex; align-items: center; gap: 8px; margin-left: 16px; }
+.hdr-lang { padding: 5px 10px; font-size: 13px; color: var(--text-2); border: 1px solid var(--grey-bd); border-radius: var(--r); }
+.hdr-lang:hover { border-color: var(--blue); color: var(--blue); }
+.hdr-signin { padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--blue); border: 1.5px solid var(--blue); border-radius: var(--r); transition: background .15s; white-space: nowrap; }
+.hdr-signin:hover { background: var(--blue-lt); }
+.hdr-join { padding: 7px 16px; font-size: 13px; font-weight: 700; color: var(--white); background: var(--blue); border-radius: var(--r); transition: background .15s; white-space: nowrap; }
+.hdr-join:hover { background: var(--blue-h); }
+
+/* Mega-menu */
+.mega {
+  position: fixed; top: 68px; left: 0; right: 0;
+  background: var(--white); border-top: 1px solid var(--grey-bd);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  z-index: 1999; display: none;
+}
+.mega.open { display: block; }
+.mega-in {
+  max-width: 1200px; margin: 0 auto; padding: 28px 20px 32px;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 32px;
+}
+.mega-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--grey); margin-bottom: 12px; }
+.mega-link { display: block; padding: 4px 0; font-size: 14px; color: var(--text-2); transition: color .12s; cursor: pointer; }
+.mega-link:hover { color: var(--blue); }
+
+/* ── Hero ────────────────────────────────────────────────────── */
+.hero {
+  position: relative; height: 520px;
+  display: flex; align-items: flex-end; padding-bottom: 48px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1600&q=80&auto=format');
+  background-size: cover; background-position: center;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 100%);
+}
+.hero-content { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.hero-title { font-size: 38px; font-weight: 800; color: var(--white); letter-spacing: -.5px; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,.3); line-height: 1.15; }
+.hero-sub   { font-size: 16px; color: rgba(255,255,255,.9); margin-bottom: 24px; font-weight: 400; }
+
+/* Barre de recherche */
+.search-card {
+  background: var(--white); border-radius: var(--r-lg);
+  box-shadow: 0 4px 20px rgba(0,0,0,.25); overflow: hidden; max-width: 900px;
+}
+.search-body { display: flex; align-items: stretch; }
+.sf {
+  flex: 1; display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer; transition: background .12s;
+  border-right: 1px solid var(--grey-bd);
+}
+.sf:hover { background: var(--grey-lt); }
+.sf:last-of-type { border-right: none; }
+.sf-icon { font-size: 18px; flex-shrink: 0; color: var(--blue); }
+.sf-inner { flex: 1; min-width: 0; }
+.sf-inner label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--grey); margin-bottom: 3px; cursor: pointer; }
+.sf-inner input { width: 100%; font-size: 14px; font-weight: 500; color: var(--text); background: none; border: none; outline: none; font-family: var(--font); }
+.sf-inner input::placeholder { color: var(--grey); font-weight: 400; }
+.search-btn {
+  padding: 0 28px; background: var(--blue); color: var(--white);
+  font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0; transition: background .15s; cursor: pointer; border-radius: 0 var(--r-lg) 0 0;
+}
+.search-btn:hover { background: var(--blue-h); }
+.search-foot {
+  padding: 10px 18px; border-top: 1px solid var(--grey-bd);
+  display: flex; align-items: center; gap: 20px; background: var(--grey-lt);
+}
+.sf-check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); cursor: pointer; }
+.sf-check input { accent-color: var(--blue); }
+.sf-lnk { font-size: 13px; color: var(--blue); }
+.sf-lnk:hover { text-decoration: underline; }
+
+/* ── Bandeau membres ─────────────────────────────────────────── */
+.members-band { background: var(--blue); padding: 14px 0; }
+.members-inner { display: flex; align-items: center; gap: 14px; }
+.mb-badge { background: var(--red); color: var(--white); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; letter-spacing: .8px; flex-shrink: 0; }
+.mb-text { flex: 1; font-size: 14px; color: rgba(255,255,255,.9); }
+.mb-text strong { color: var(--white); }
+.mb-cta { padding: 7px 16px; font-size: 13px; font-weight: 600; color: var(--white); border: 1.5px solid rgba(255,255,255,.6); border-radius: var(--r); flex-shrink: 0; }
+.mb-cta:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+
+/* ── Offres à la une ─────────────────────────────────────────── */
+.offers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.offer-card { border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); transition: box-shadow .2s, transform .2s; cursor: pointer; }
+.offer-card:hover { box-shadow: var(--shadow-h); transform: translateY(-2px); }
+.offer-img-wrap { position: relative; padding-top: 125%; /* portrait 8:10 */ overflow: hidden; }
+.offer-img-wrap img { position: absolute; inset: 0; }
+.offer-img-placeholder { position: absolute; inset: 0; }
+.offer-badge-wrap { position: absolute; top: 12px; left: 12px; }
+.offer-badge { display: inline-block; background: var(--red); color: var(--white); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: var(--r); }
+.offer-badge.gold { background: var(--gold); }
+.offer-body { padding: 14px 16px 18px; background: var(--white); }
+.offer-brand { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); margin-bottom: 5px; }
+.offer-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 5px; line-height: 1.3; }
+.offer-loc   { font-size: 13px; color: var(--grey); margin-bottom: 12px; }
+.offer-foot  { display: flex; align-items: baseline; justify-content: space-between; }
+.offer-price { display: flex; align-items: baseline; gap: 4px; }
+.p-from  { font-size: 11px; color: var(--grey); }
+.p-val   { font-size: 21px; font-weight: 800; color: var(--text); }
+.p-unit  { font-size: 12px; color: var(--grey); }
+.btn-blue { padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--white); background: var(--blue); border-radius: var(--r); }
+.btn-blue:hover { background: var(--blue-h); }
+
+/* ── Séjours thématiques ─────────────────────────────────────── */
+.themes-section { background: var(--grey-lt); }
+.themes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.theme-card { border-radius: var(--r-md); overflow: hidden; cursor: pointer; position: relative; }
+.theme-card:hover .theme-img { transform: scale(1.04); }
+.theme-img-wrap { position: relative; padding-top: 66%; overflow: hidden; border-radius: var(--r-md); }
+.theme-img { position: absolute; inset: 0; transition: transform .35s; }
+.theme-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,.05) 55%); border-radius: var(--r-md); }
+.theme-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; }
+.theme-name { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.theme-count { font-size: 12px; color: rgba(255,255,255,.8); }
+
+/* ── Destinations ─────────────────────────────────────────────── */
+.dest-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+.dest-card { border-radius: var(--r-md); overflow: hidden; cursor: pointer; transition: box-shadow .2s; }
+.dest-card:hover { box-shadow: var(--shadow-h); }
+.dest-img-wrap { position: relative; padding-top: 100%; overflow: hidden; }
+.dest-img-wrap img { position: absolute; inset: 0; transition: transform .3s; }
+.dest-card:hover .dest-img-wrap img { transform: scale(1.05); }
+.dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 55%); }
+.dest-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px; }
+.dest-name { font-size: 15px; font-weight: 700; color: var(--white); }
+.dest-price { font-size: 12px; color: rgba(255,255,255,.85); }
+
+/* ── Programme ALL ────────────────────────────────────────────── */
+.all-prog-section { background: var(--blue); color: var(--white); overflow: hidden; position: relative; }
+.all-prog-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+.prog-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 12px; }
+.prog-title { font-size: 34px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -.5px; }
+.prog-sub { font-size: 15px; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 24px; }
+.statuts-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.statut-pill { padding: 5px 13px; font-size: 12px; font-weight: 700; border-radius: 20px; }
+.prog-btns { display: flex; gap: 12px; }
+.btn-wh { padding: 11px 22px; font-size: 14px; font-weight: 700; color: var(--blue); background: var(--white); border-radius: var(--r); }
+.btn-wh:hover { background: #e8f0f8; }
+.btn-out-wh { padding: 11px 22px; font-size: 14px; font-weight: 600; color: var(--white); border: 1.5px solid rgba(255,255,255,.5); border-radius: var(--r); }
+.btn-out-wh:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+/* Carte */
+.prog-card-wrap { display: flex; justify-content: flex-end; }
+.mc {
+  width: 320px; background: linear-gradient(145deg, #0d2b4e 0%, #1a3a6e 50%, #003B6E 100%);
+  border-radius: 16px; padding: 28px; color: var(--white);
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.mc-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.mc-logo { font-size: 20px; font-weight: 900; letter-spacing: 3px; color: var(--white); }
+.mc-statut-badge { background: var(--gold); color: var(--white); font-size: 10px; font-weight: 800; letter-spacing: 2px; padding: 4px 10px; border-radius: 3px; }
+.mc-holder { font-size: 17px; font-weight: 600; margin-bottom: 18px; opacity: .95; }
+.mc-pts { margin-bottom: 22px; }
+.mc-pts-val { display: block; font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+.mc-pts-lbl { font-size: 12px; opacity: .7; display: block; margin-top: 2px; }
+.mc-foot { display: flex; justify-content: space-between; font-size: 12px; opacity: .7; border-top: 1px solid rgba(255,255,255,.15); padding-top: 14px; }
+
+/* ── Marques ──────────────────────────────────────────────────── */
+.brands-section { background: var(--grey-lt); }
+.brands-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.b-tab { padding: 7px 18px; font-size: 13px; font-weight: 500; color: var(--text-2); border: 1.5px solid var(--grey-bd); border-radius: 20px; cursor: pointer; transition: all .15s; background: var(--white); }
+.b-tab:hover  { border-color: var(--blue); color: var(--blue); }
+.b-tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); font-weight: 700; }
+.brands-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.brand-card { background: var(--white); border: 1px solid var(--grey-bd); border-radius: var(--r-md); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; transition: border-color .15s, box-shadow .15s; cursor: pointer; }
+.brand-card:hover { border-color: var(--blue); box-shadow: var(--shadow); }
+.b-logo { width: 44px; height: 44px; background: var(--blue); color: var(--white); border-radius: var(--r); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; letter-spacing: -.5px; }
+.b-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.b-desc { font-size: 12px; color: var(--grey); line-height: 1.5; }
+
+/* ── App CTA ──────────────────────────────────────────────────── */
+.app-section { background: var(--white); }
+.app-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 40px 0; }
+.app-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue); margin-bottom: 12px; }
+.app-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 12px; letter-spacing: -.3px; }
+.app-sub   { font-size: 15px; color: var(--text-2); line-height: 1.7; margin-bottom: 24px; }
+.app-badges { display: flex; gap: 12px; }
+.app-badge { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--text); color: var(--white); border-radius: var(--r-md); text-decoration: none; }
+.ab-icon { font-size: 20px; }
+.ab-text { display: flex; flex-direction: column; }
+.ab-label { font-size: 10px; opacity: .75; }
+.ab-store { font-size: 13px; font-weight: 700; }
+.app-img-wrap { position: relative; padding-top: 60%; border-radius: var(--r-lg); overflow: hidden; }
+.app-img-wrap img { position: absolute; inset: 0; }
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.footer { background: #1a1a2e; color: var(--white); padding: 52px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.f-logo { font-size: 24px; font-weight: 900; letter-spacing: 3px; margin-bottom: 5px; }
+.f-tagline { font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: 1px; margin-bottom: 18px; text-transform: uppercase; }
+.f-socials { display: flex; gap: 8px; }
+.f-soc { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: rgba(255,255,255,.7); transition: all .15s; cursor: pointer; }
+.f-soc:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); color: var(--white); }
+.f-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+.f-links { display: flex; flex-direction: column; gap: 9px; }
+.f-lnk { font-size: 14px; color: rgba(255,255,255,.75); cursor: pointer; transition: color .12s; }
+.f-lnk:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; flex-wrap: wrap; gap: 12px; }
+.f-copy { font-size: 12px; color: rgba(255,255,255,.4); }
+.f-legal { display: flex; gap: 16px; flex-wrap: wrap; }
+.f-leg { font-size: 12px; color: rgba(255,255,255,.4); cursor: pointer; transition: color .12s; }
+.f-leg:hover { color: rgba(255,255,255,.7); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CHAT WIDGET — AGENTFORCE
+═══════════════════════════════════════════════════════════════ */
+#chat-fab {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9000;
+  background: var(--blue); color: var(--white);
+  border-radius: 28px; padding: 13px 18px;
+  display: flex; align-items: center; gap: 9px;
+  box-shadow: 0 4px 16px rgba(0,59,110,.5);
+  transition: transform .18s, box-shadow .18s; cursor: pointer;
+  font-family: var(--font);
+}
+#chat-fab:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,59,110,.6); }
+.fab-icon  { font-size: 18px; }
+.fab-label { font-size: 14px; font-weight: 600; }
+.fab-dot   { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; background: var(--red); border-radius: 50%; border: 2px solid var(--white); }
+
+#chat-panel {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9000;
+  width: 376px; height: 570px;
+  background: var(--white); border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.22);
+  display: none; flex-direction: column; overflow: hidden;
+  font-family: var(--font);
+}
+#chat-panel.open { display: flex; animation: panelUp .22s cubic-bezier(.34,1.4,.64,1); }
+@keyframes panelUp { from { opacity:0; transform:translateY(16px) scale(.97) } to { opacity:1; transform:none } }
+
+.ch-hdr {
+  background: var(--blue); padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.ch-hdr-l { display: flex; align-items: center; gap: 12px; }
+.ch-av { position: relative; width: 38px; height: 38px; background: rgba(255,255,255,.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ch-av-t { font-size: 14px; font-weight: 700; color: var(--white); }
+.ch-av-dot { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #43A047; border-radius: 50%; border: 2px solid var(--blue); }
+.ch-name   { display: block; font-size: 14px; font-weight: 700; color: var(--white); }
+.ch-status { display: block; font-size: 11px; color: rgba(255,255,255,.7); margin-top: 1px; }
+.ch-btns { display: flex; gap: 2px; }
+.ch-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: rgba(255,255,255,.75); border-radius: 6px; cursor: pointer; background: none; border: none; transition: background .12s; }
+.ch-btn:hover { background: rgba(255,255,255,.15); color: var(--white); }
+
+.ch-body {
+  flex: 1; overflow-y: auto; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #F5F5F5;
+}
+.ch-body::-webkit-scrollbar { width: 4px; }
+.ch-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+/* Welcome */
+.ch-welcome { background: var(--white); border-radius: 12px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+.ch-wlc-logo { font-size: 18px; font-weight: 900; letter-spacing: 2px; color: var(--blue); margin-bottom: 8px; }
+.ch-wlc-text { font-size: 13.5px; color: var(--text); line-height: 1.6; margin-bottom: 14px; }
+.ch-qr { display: flex; flex-direction: column; gap: 7px; }
+.ch-qr-btn { padding: 8px 13px; font-size: 13px; font-weight: 500; color: var(--blue); background: #EFF5FB; border: 1.5px solid rgba(0,59,110,.15); border-radius: 8px; text-align: left; cursor: pointer; font-family: var(--font); transition: background .12s, border-color .12s; }
+.ch-qr-btn:hover { background: #dce9f5; border-color: var(--blue); }
+
+/* Messages */
+.msg { display: flex; align-items: flex-end; gap: 8px; max-width: 90%; }
+.msg.agent { align-self: flex-start; }
+.msg.user  { align-self: flex-end; flex-direction: row-reverse; margin-left: auto; }
+.msg-av { width: 26px; height: 26px; background: var(--blue); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.bubble { padding: 10px 13px; font-size: 13.5px; line-height: 1.55; border-radius: 14px; max-width: 100%; box-shadow: 0 1px 2px rgba(0,0,0,.07); }
+.b-agent { background: var(--white); color: var(--text); border-radius: 4px 14px 14px 14px; }
+.b-user  { background: var(--blue); color: var(--white); border-radius: 14px 4px 14px 14px; }
+.msg-txt { white-space: pre-wrap; word-break: break-word; }
+.msg-ts  { display: block; font-size: 10px; margin-top: 3px; opacity: .5; text-align: right; }
+
+/* Typing */
+.typing { display: flex; gap: 4px; align-items: center; padding: 5px 3px; }
+.typing span { width: 6px; height: 6px; background: #aaa; border-radius: 50%; animation: tdot 1.2s infinite ease-in-out; }
+.typing span:nth-child(2) { animation-delay: .18s; }
+.typing span:nth-child(3) { animation-delay: .36s; }
+@keyframes tdot { 0%,60%,100% { transform:translateY(0) } 30% { transform:translateY(-5px) } }
+
+/* Suggestions */
+.ch-sugs { display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 0; }
+.ch-sug { padding: 6px 11px; font-size: 12px; font-weight: 500; color: var(--blue); background: var(--white); border: 1.5px solid rgba(0,59,110,.2); border-radius: 18px; cursor: pointer; font-family: var(--font); transition: background .12s; }
+.ch-sug:hover { background: #EFF5FB; }
+
+/* Footer */
+.ch-footer { border-top: 1px solid #E8E8E8; padding: 11px 13px 10px; background: var(--white); flex-shrink: 0; }
+.ch-inp-row { display: flex; align-items: flex-end; gap: 8px; background: #F5F5F5; border: 1.5px solid #E0E0E0; border-radius: 12px; padding: 7px 7px 7px 13px; transition: border-color .15s; }
+.ch-inp-row:focus-within { border-color: var(--blue); }
+#chat-input { flex: 1; resize: none; border: none; background: none; outline: none; font-size: 14px; color: var(--text); font-family: var(--font); line-height: 1.45; max-height: 86px; overflow-y: auto; }
+#chat-input::placeholder { color: #aaa; }
+#chat-send { width: 32px; height: 32px; background: var(--blue); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; border: none; transition: background .15s; font-size: 13px; }
+#chat-send:hover { background: var(--blue-h); }
+#chat-send:disabled { background: #ccc; cursor: not-allowed; }
+.ch-disclaimer { font-size: 10.5px; color: #aaa; text-align: center; margin-top: 7px; }
+
+/* Minimisé */
+#chat-min {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9000;
+  width: 240px; background: var(--blue); border-radius: 12px; padding: 11px 14px;
+  box-shadow: 0 4px 16px rgba(0,59,110,.45); display: none;
+  align-items: center; gap: 10px; cursor: pointer; transition: transform .12s; font-family: var(--font);
+}
+#chat-min:hover { transform: translateY(-2px); }
+#chat-min.open  { display: flex; }
+.min-lbl { flex: 1; font-size: 14px; font-weight: 600; color: var(--white); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════════════════════════════ -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo-wrap">
+      <a class="logo" href="#">
+        <span class="logo-top">ALL</span>
+        <span class="logo-bottom">ACCOR</span>
+      </a>
+    </div>
+
+    <nav class="hdr-nav">
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMega('sejours',this)">Séjours & Hôtels <span class="nav-chevron">▾</span></button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMega('fidelite',this)">Programme fidélité <span class="nav-chevron">▾</span></button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleMega('offres',this)">Bons plans <span class="nav-chevron">▾</span></button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn">Restaurants & Bars</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn">Spa & Wellness</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn">Meetings & Events</button>
+      </div>
+    </nav>
+
+    <div class="hdr-right">
+      <button class="hdr-lang">🌐 FR · EUR €</button>
+      <button class="hdr-signin">Se connecter</button>
+      <button class="hdr-join">Rejoindre ALL</button>
+    </div>
+  </div>
+
+  <!-- Mega Séjours -->
+  <div class="mega" id="mega-sejours">
+    <div class="mega-in">
+      <div>
+        <p class="mega-group-title">Trouver un hôtel</p>
+        <a class="mega-link">Hôtels en France</a>
+        <a class="mega-link">Hôtels à Paris</a>
+        <a class="mega-link">Hôtels à Lyon</a>
+        <a class="mega-link">Hôtels à Nice</a>
+        <a class="mega-link">Hôtels en Europe</a>
+        <a class="mega-link">Hôtels monde entier</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Types de séjour</p>
+        <a class="mega-link">Séjours en famille</a>
+        <a class="mega-link">Voyages d'affaires</a>
+        <a class="mega-link">Week-ends romantiques</a>
+        <a class="mega-link">Escapades bien-être</a>
+        <a class="mega-link">City breaks</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Services</p>
+        <a class="mega-link">Gérer ma réservation</a>
+        <a class="mega-link">Annulation flexible</a>
+        <a class="mega-link">Check-in en ligne</a>
+        <a class="mega-link">Conciergerie digitale</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Nos marques</p>
+        <a class="mega-link">Raffles & Fairmont</a>
+        <a class="mega-link">Sofitel & MGallery</a>
+        <a class="mega-link">Novotel & Mercure</a>
+        <a class="mega-link">ibis & ibis budget</a>
+        <a class="mega-link">Voir toutes les marques</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mega Fidélité -->
+  <div class="mega" id="mega-fidelite">
+    <div class="mega-in">
+      <div>
+        <p class="mega-group-title">Avantages membres</p>
+        <a class="mega-link">Gagner des points ALL</a>
+        <a class="mega-link">Utiliser ses points</a>
+        <a class="mega-link">Offres exclusives membres</a>
+        <a class="mega-link">Partenaires ALL</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Statuts</p>
+        <a class="mega-link">Classic</a>
+        <a class="mega-link">Silver — 10 nuits</a>
+        <a class="mega-link">Gold — 30 nuits</a>
+        <a class="mega-link">Platinum — 60 nuits</a>
+        <a class="mega-link">Diamond — 100 nuits</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Mon compte</p>
+        <a class="mega-link">Tableau de bord</a>
+        <a class="mega-link">Mes réservations</a>
+        <a class="mega-link">Historique de points</a>
+        <a class="mega-link">Carte de membre virtuelle</a>
+      </div>
+      <div>
+        <p class="mega-group-title">Rejoindre ALL</p>
+        <a class="mega-link">S'inscrire gratuitement</a>
+        <a class="mega-link">Parrainer un ami</a>
+        <a class="mega-link">Télécharger l'application</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Bienvenue chez ALL,<br>réservez au meilleur prix</h1>
+    <p class="hero-sub">5 600 hôtels dans 110 pays — Membres ALL, vivez plus.</p>
+
+    <div class="search-card">
+      <div class="search-body">
+        <div class="sf" style="flex:1.5">
+          <span class="sf-icon">🔍</span>
+          <div class="sf-inner">
+            <label for="s-dest">Destination</label>
+            <input id="s-dest" type="text" placeholder="Ville, hôtel ou région…">
+          </div>
+        </div>
+        <div class="sf">
+          <span class="sf-icon">📅</span>
+          <div class="sf-inner">
+            <label for="s-in">Arrivée</label>
+            <input id="s-in" type="date">
+          </div>
+        </div>
+        <div class="sf">
+          <span class="sf-icon">📅</span>
+          <div class="sf-inner">
+            <label for="s-out">Départ</label>
+            <input id="s-out" type="date">
+          </div>
+        </div>
+        <div class="sf" style="border-right:none">
+          <span class="sf-icon">👥</span>
+          <div class="sf-inner">
+            <label>Voyageurs</label>
+            <input type="text" value="2 adultes · 1 chambre" readonly>
+          </div>
+        </div>
+        <button class="search-btn">🔍 Rechercher</button>
+      </div>
+      <div class="search-foot">
+        <label class="sf-check"><input type="checkbox"> Payer avec mes points ALL</label>
+        <a class="sf-lnk">Tarifs entreprise</a>
+        <a class="sf-lnk">Réservation de groupe</a>
+        <a class="sf-lnk">Chambre accessible</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BANDEAU ════════════════════════════════════════ -->
+<div class="members-band">
+  <div class="wrap members-inner">
+    <span class="mb-badge">Offre membres</span>
+    <p class="mb-text">Membres ALL : <strong>jusqu'à 30% de réduction</strong> toute l'année sur les meilleurs hôtels Accor</p>
+    <button class="mb-cta">Profiter de l'offre</button>
+  </div>
+</div>
+
+<!-- ═══════════════ OFFRES À LA UNE ══════════════════════════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Ces offres pourraient vous plaire</h2>
+      <a class="see-all">Voir toutes les offres →</a>
+    </div>
+    <div class="offers-grid">
+
+      <div class="offer-card">
+        <div class="offer-img-wrap">
+          <div class="offer-img-placeholder" style="background:linear-gradient(160deg,#1a3a6e,#2c5282)">
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=500&q=75&auto=format" alt="Paris" onerror="this.style.display='none'">
+          </div>
+          <div class="offer-badge-wrap"><span class="offer-badge">-20%</span></div>
+        </div>
+        <div class="offer-body">
+          <div class="offer-brand">Novotel</div>
+          <div class="offer-title">Week-end romantique Paris Tour Eiffel</div>
+          <div class="offer-loc">📍 Paris, France</div>
+          <div class="offer-foot">
+            <div class="offer-price"><span class="p-from">à partir de</span><span class="p-val">129 €</span><span class="p-unit">/nuit</span></div>
+            <button class="btn-blue">Réserver</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img-wrap">
+          <div class="offer-img-placeholder" style="background:linear-gradient(160deg,#6b21a8,#7c3aed)">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=500&q=75&auto=format" alt="Barcelone" onerror="this.style.display='none'">
+          </div>
+          <div class="offer-badge-wrap"><span class="offer-badge">EARLY BIRD</span></div>
+        </div>
+        <div class="offer-body">
+          <div class="offer-brand">ibis Styles</div>
+          <div class="offer-title">Escapade culturelle Barcelone Centre</div>
+          <div class="offer-loc">📍 Barcelone, Espagne</div>
+          <div class="offer-foot">
+            <div class="offer-price"><span class="p-from">à partir de</span><span class="p-val">79 €</span><span class="p-unit">/nuit</span></div>
+            <button class="btn-blue">Réserver</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-img-wrap">
+          <div class="offer-img-placeholder" style="background:linear-gradient(160deg,#b45309,#d97706)">
+            <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=500&q=75&auto=format" alt="Dubaï" onerror="this.style.display='none'">
+          </div>
+          <div class="offer-badge-wrap"><span class="offer-badge gold">MEMBRES ALL</span></div>
+        </div>
+        <div class="offer-body">
+          <div class="offer-brand">Pullman</div>
+          <div class="offer-title">Luxe & Business — Dubaï Downtown</div>
+          <div class="offer-loc">📍 Dubaï, Émirats Arabes Unis</div>
+          <div class="offer-foot">
+            <div class="offer-price"><span class="p-from">à partir de</span><span class="p-val">195 €</span><span class="p-unit">/nuit</span></div>
+            <button class="btn-blue">Réserver</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ THÈMES ════════════════════════════════════════ -->
+<section class="section themes-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Créez votre séjour avec ALL Accor</h2>
+      <a class="see-all">Découvrir →</a>
+    </div>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-img-wrap">
+          <div class="theme-img" style="background:linear-gradient(160deg,#164e63,#0891b2)">
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=500&q=75&auto=format" alt="Piscine" onerror="this.style.display='none'">
+          </div>
+          <div class="theme-overlay"></div>
+          <div class="theme-info"><div class="theme-name">Piscine & Détente</div><div class="theme-count">1 240 hôtels</div></div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-img-wrap">
+          <div class="theme-img" style="background:linear-gradient(160deg,#134e4a,#0f766e)">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500&q=75&auto=format" alt="Spa" onerror="this.style.display='none'">
+          </div>
+          <div class="theme-overlay"></div>
+          <div class="theme-info"><div class="theme-name">Spa & Wellness</div><div class="theme-count">680 hôtels</div></div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-img-wrap">
+          <div class="theme-img" style="background:linear-gradient(160deg,#1e1b4b,#4338ca)">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=75&auto=format" alt="Gastronomie" onerror="this.style.display='none'">
+          </div>
+          <div class="theme-overlay"></div>
+          <div class="theme-info"><div class="theme-name">Gastronomie</div><div class="theme-count">2 100 restaurants</div></div>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="theme-img-wrap">
+          <div class="theme-img" style="background:linear-gradient(160deg,#3f1f00,#92400e)">
+            <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=500&q=75&auto=format" alt="Famille" onerror="this.style.display='none'">
+          </div>
+          <div class="theme-overlay"></div>
+          <div class="theme-info"><div class="theme-name">En famille</div><div class="theme-count">900 hôtels kids</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DESTINATIONS ══════════════════════════════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Destinations qui pourraient vous plaire</h2>
+      <a class="see-all">Toutes les destinations →</a>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1e3a8a,#1d4ed8)"></div>
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=75&auto=format" alt="Paris" onerror="this.style.display='none'">
+          <div class="dest-overlay"></div>
+          <div class="dest-info"><div class="dest-name">Paris</div><div class="dest-price">dès 89 €/nuit</div></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,#9f1239,#be123c)"></div>
+          <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=400&q=75&auto=format" alt="Barcelone" onerror="this.style.display='none'">
+          <div class="dest-overlay"></div>
+          <div class="dest-info"><div class="dest-name">Barcelone</div><div class="dest-price">dès 74 €/nuit</div></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,#b45309,#d97706)"></div>
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=75&auto=format" alt="Dubaï" onerror="this.style.display='none'">
+          <div class="dest-overlay"></div>
+          <div class="dest-info"><div class="dest-name">Dubaï</div><div class="dest-price">dès 159 €/nuit</div></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,#14532d,#166534)"></div>
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=75&auto=format" alt="Bali" onerror="this.style.display='none'">
+          <div class="dest-overlay"></div>
+          <div class="dest-info"><div class="dest-name">Bali</div><div class="dest-price">dès 112 €/nuit</div></div>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,#4a044e,#7e22ce)"></div>
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&q=75&auto=format" alt="Tokyo" onerror="this.style.display='none'">
+          <div class="dest-overlay"></div>
+          <div class="dest-info"><div class="dest-name">Tokyo</div><div class="dest-price">dès 145 €/nuit</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROGRAMME ALL ═════════════════════════════════ -->
+<section class="section all-prog-section">
+  <div class="wrap">
+    <div class="all-prog-inner">
+      <div>
+        <p class="prog-eyebrow">Programme de fidélité</p>
+        <h2 class="prog-title">ALL — Accor<br>Live Limitless</h2>
+        <p class="prog-sub">Gagnez des points à chaque nuit, chaque repas, chaque soin. Échangez-les contre des nuits gratuites, des surclassements et des expériences uniques dans 5 600 hôtels.</p>
+        <div class="statuts-row">
+          <span class="statut-pill" style="background:rgba(255,255,255,.15);color:#fff">Classic</span>
+          <span class="statut-pill" style="background:#94a3b8;color:#fff">Silver</span>
+          <span class="statut-pill" style="background:#C9A84C;color:#fff">Gold</span>
+          <span class="statut-pill" style="background:#64748b;color:#fff">Platinum</span>
+          <span class="statut-pill" style="background:linear-gradient(90deg,#1e40af,#6d28d9);color:#fff">Diamond</span>
+        </div>
+        <div class="prog-btns">
+          <button class="btn-wh">Rejoindre ALL gratuitement</button>
+          <button class="btn-out-wh">Découvrir les avantages</button>
+        </div>
+      </div>
+      <div class="prog-card-wrap">
+        <div class="mc">
+          <div class="mc-hdr">
+            <span class="mc-logo">ALL.</span>
+            <span class="mc-statut-badge">GOLD</span>
+          </div>
+          <div class="mc-holder">Marie Dupont</div>
+          <div class="mc-pts">
+            <span class="mc-pts-val">12 450</span>
+            <span class="mc-pts-lbl">points ALL disponibles</span>
+          </div>
+          <div class="mc-foot">
+            <span>N° 4521 •••• 8834</span>
+            <span>28 nuits</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARQUES ════════════════════════════════════════ -->
+<section class="section brands-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">Nos 45+ marques hôtelières</h2>
+      <a class="see-all">Explorer toutes les marques →</a>
+    </div>
+    <div class="brands-tabs">
+      <button class="b-tab active" onclick="switchBrand(this,'luxury')">Luxury</button>
+      <button class="b-tab" onclick="switchBrand(this,'lifestyle')">Lifestyle</button>
+      <button class="b-tab" onclick="switchBrand(this,'premium')">Premium</button>
+      <button class="b-tab" onclick="switchBrand(this,'midscale')">Midscale</button>
+      <button class="b-tab" onclick="switchBrand(this,'economy')">Economy</button>
+    </div>
+    <div class="brands-grid" id="brands-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ APP ════════════════════════════════════════════ -->
+<section class="section app-section">
+  <div class="wrap">
+    <div class="app-inner">
+      <div>
+        <p class="app-eyebrow">Application mobile</p>
+        <h2 class="app-title">Tout ALL dans votre poche</h2>
+        <p class="app-sub">Réservez, gérez vos séjours, suivez vos points et utilisez votre clé digitale directement depuis l'application ALL Accor. Disponible sur iOS et Android.</p>
+        <div class="app-badges">
+          <a class="app-badge">
+            <span class="ab-icon">🍎</span>
+            <span class="ab-text"><span class="ab-label">Disponible sur</span><span class="ab-store">App Store</span></span>
+          </a>
+          <a class="app-badge">
+            <span class="ab-icon">▶</span>
+            <span class="ab-text"><span class="ab-label">Disponible sur</span><span class="ab-store">Google Play</span></span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="app-img-wrap" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=75&auto=format" alt="App" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">ALL.</div>
+        <div class="f-tagline">Accor Live Limitless</div>
+        <div class="f-socials">
+          <button class="f-soc">f</button>
+          <button class="f-soc">in</button>
+          <button class="f-soc">✕</button>
+          <button class="f-soc">▶</button>
+          <button class="f-soc">📷</button>
+        </div>
+      </div>
+      <div>
+        <p class="f-col-title">Hôtels & Séjours</p>
+        <div class="f-links">
+          <a class="f-lnk">Toutes les destinations</a>
+          <a class="f-lnk">Hôtels en France</a>
+          <a class="f-lnk">Hôtels Europe</a>
+          <a class="f-lnk">Hôtels Asie Pacifique</a>
+          <a class="f-lnk">Hôtels Amériques</a>
+        </div>
+      </div>
+      <div>
+        <p class="f-col-title">Programme ALL</p>
+        <div class="f-links">
+          <a class="f-lnk">Rejoindre ALL</a>
+          <a class="f-lnk">Avantages membres</a>
+          <a class="f-lnk">Statuts & privilèges</a>
+          <a class="f-lnk">Utiliser ses points</a>
+          <a class="f-lnk">Partenaires</a>
+        </div>
+      </div>
+      <div>
+        <p class="f-col-title">Aide & Contact</p>
+        <div class="f-links">
+          <a class="f-lnk">Centre d'aide</a>
+          <a class="f-lnk">Politique d'annulation</a>
+          <a class="f-lnk">Conditions tarifaires</a>
+          <a class="f-lnk">Agences de voyage</a>
+          <a class="f-lnk">Accor Entreprise</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="f-copy">© 2025 Accor SA. Tous droits réservés.</p>
+      <div class="f-legal">
+        <a class="f-leg">Mentions légales</a>
+        <a class="f-leg">Confidentialité</a>
+        <a class="f-leg">Cookies</a>
+        <a class="f-leg">Accessibilité</a>
+        <a class="f-leg">Plan du site</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ CHAT WIDGET ════════════════════════════════════ -->
+<button id="chat-fab" onclick="openChat()">
+  <span class="fab-icon">💬</span>
+  <span class="fab-label">Assistant Accor</span>
+  <span class="fab-dot"></span>
+</button>
+
+<div id="chat-min" onclick="openChat()">
+  <div class="ch-av" style="width:30px;height:30px"><span class="ch-av-t" style="font-size:12px">A</span><span class="ch-av-dot"></span></div>
+  <span class="min-lbl">Assistant Accor</span>
+  <button class="ch-btn" onclick="event.stopPropagation();closeChat()">✕</button>
+</div>
+
+<div id="chat-panel">
+  <div class="ch-hdr">
+    <div class="ch-hdr-l">
+      <div class="ch-av"><span class="ch-av-t">A</span><span class="ch-av-dot"></span></div>
+      <div>
+        <span class="ch-name">Assistant Accor</span>
+        <span class="ch-status">Propulsé par Agentforce · En ligne</span>
+      </div>
+    </div>
+    <div class="ch-btns">
+      <button class="ch-btn" onclick="minimizeChat()" title="Réduire">—</button>
+      <button class="ch-btn" onclick="closeChat()" title="Fermer">✕</button>
+    </div>
+  </div>
+
+  <div class="ch-body" id="ch-body">
+    <div class="ch-welcome" id="ch-welcome">
+      <div class="ch-wlc-logo">ALL.</div>
+      <p class="ch-wlc-text">Bonjour 👋 Je suis votre assistant ALL Accor, disponible 24h/24. Comment puis-je vous aider ?</p>
+      <div class="ch-qr">
+        <button class="ch-qr-btn" onclick="sendQ('Comment annuler ma réservation ?')">🏨 Annuler ou modifier une réservation</button>
+        <button class="ch-qr-btn" onclick="sendQ('Quels sont les avantages du programme ALL ?')">⭐ Programme ALL & points fidélité</button>
+        <button class="ch-qr-btn" onclick="sendQ('Quelle est la différence entre ibis et Novotel ?')">🏷️ Nos marques hôtelières</button>
+        <button class="ch-qr-btn" onclick="sendQ('Quels sont les avantages du statut Gold ?')">💎 Statuts et privilèges membres</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ch-footer">
+    <div class="ch-inp-row">
+      <textarea id="chat-input" rows="1" placeholder="Posez votre question…" oninput="autoH(this)" onkeydown="onKey(event)"></textarea>
+      <button id="chat-send" onclick="doSend()">➤</button>
+    </div>
+    <p class="ch-disclaimer">Propulsé par <strong>Agentforce</strong> — Salesforce</p>
+  </div>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ══════════════════════════════════════ -->
+<script>
+/* ─── Brands ─────────────────────────────────────────────────── */
+const BRANDS = {
+  luxury:[
+    {n:'Raffles',i:'R',d:'Palace iconique, expérience légendaire'},
+    {n:'Fairmont',i:'F',d:'Grands hôtels emblématiques du monde'},
+    {n:'Sofitel',i:'SO',d:"Art de vivre à la française"},
+    {n:'MGallery',i:'MG',d:'Hôtels-boutique avec âme et histoire'},
+    {n:'Banyan Tree',i:'BT',d:'Retraites luxe & wellness en Asie'},
+    {n:'Orient Express',i:'OE',d:'Voyage de luxe intemporel'},
+  ],
+  lifestyle:[
+    {n:'Mama Shelter',i:'MS',d:'Esprit urbain, design décalé'},
+    {n:'The Hoxton',i:'HX',d:'Ouvert sur la ville'},
+    {n:'Mondrian',i:'MO',d:'Lifestyle et art de vivre'},
+    {n:'25hours',i:'25',d:"Chaque hôtel raconte une histoire"},
+    {n:'SLS',i:'SLS',d:'Audace et sensualité'},
+    {n:'SO/',i:'SO/',d:'Provocateur et élégant'},
+  ],
+  premium:[
+    {n:'Pullman',i:'PU',d:'Voyage premium, idéal business'},
+    {n:'Mövenpick',i:'MV',d:'Qualité suisse, gastronomie'},
+    {n:'Swissôtel',i:'SW',d:'Élégance et précision suisse'},
+    {n:'Grand Mercure',i:'GM',d:'Ancrage local, grand confort'},
+    {n:'Mantis',i:'MA',d:'Conservation & luxe durable'},
+    {n:'Thalassa',i:'TH',d:'Bien-être marin & spa'},
+  ],
+  midscale:[
+    {n:'Novotel',i:'NO',d:'Équilibre, espace, idéal famille'},
+    {n:'Mercure',i:'ME',d:'Personnalité locale unique'},
+    {n:'Tribe',i:'TR',d:'Design intelligent, prix juste'},
+    {n:'Adagio',i:'AD',d:"Appart'hôtel, liberté totale"},
+    {n:'Mantra',i:'MN',d:'Appartements Australie-Pacifique'},
+    {n:'Handwritten',i:'HW',d:'Collection hôtels signature'},
+  ],
+  economy:[
+    {n:'ibis',i:'ibis',d:'La référence mondiale du budget'},
+    {n:'ibis budget',i:'ib.',d:"L'essentiel au meilleur prix"},
+    {n:'ibis Styles',i:'iS',d:'Budget avec du caractère'},
+    {n:'JO&JOE',i:'J&J',d:'Hostel nouvelle génération'},
+    {n:'Greet',i:'GR',d:'Responsable et accessible'},
+    {n:'HotelF1',i:'F1',d:'Simplicité et efficacité'},
+  ],
+};
+function switchBrand(btn,cat){
+  document.querySelectorAll('.b-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderBrands(cat);
+}
+function renderBrands(cat){
+  document.getElementById('brands-grid').innerHTML=BRANDS[cat].map(b=>`
+    <div class="brand-card">
+      <div class="b-logo">${b.i}</div>
+      <div><div class="b-name">${b.n}</div><div class="b-desc">${b.d}</div></div>
+    </div>`).join('');
+}
+renderBrands('luxury');
+
+/* ─── Mega-menu ──────────────────────────────────────────────── */
+let openMenu=null;
+function toggleMega(id,btn){
+  const m=document.getElementById('mega-'+id);
+  if(!m){closeMenus();return;}
+  if(openMenu===id){closeMenus();return;}
+  closeMenus();
+  m.classList.add('open');
+  btn.classList.add('open');
+  openMenu=id;
+}
+function closeMenus(){
+  document.querySelectorAll('.mega').forEach(m=>m.classList.remove('open'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('open'));
+  openMenu=null;
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.hdr'))closeMenus();});
+
+/* ─── Chat ───────────────────────────────────────────────────── */
+const panel=document.getElementById('chat-panel'),
+      fab=document.getElementById('chat-fab'),
+      minBar=document.getElementById('chat-min'),
+      body=document.getElementById('ch-body'),
+      inp=document.getElementById('chat-input'),
+      btn=document.getElementById('chat-send'),
+      wlc=document.getElementById('ch-welcome');
+
+function openChat(){fab.style.display='none';minBar.classList.remove('open');panel.classList.add('open');inp.focus();}
+function closeChat(){panel.classList.remove('open');minBar.classList.remove('open');fab.style.display='';}
+function minimizeChat(){panel.classList.remove('open');fab.style.display='none';minBar.classList.add('open');}
+
+function autoH(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,86)+'px';}
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doSend();}}
+
+let mid=0;
+function now(){const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+function escA(s){return s.replace(/'/g,"\\'");}
+
+function addMsg(text,isUser){
+  wlc.style.display='none';
+  const id='m'+(++mid), el=document.createElement('div');
+  el.className='msg '+(isUser?'user':'agent'); el.id=id;
+  el.innerHTML=(isUser?'':' <div class="msg-av">A</div>')+
+    `<div class="bubble ${isUser?'b-user':'b-agent'}"><span class="msg-txt">${esc(text)}</span><span class="msg-ts">${now()}</span></div>`;
+  body.appendChild(el); scrollB(); return id;
+}
+function addTyping(){
+  const id='t'+(++mid),el=document.createElement('div');
+  el.className='msg agent'; el.id=id;
+  el.innerHTML='<div class="msg-av">A</div><div class="bubble b-agent"><div class="typing"><span></span><span></span><span></span></div></div>';
+  body.appendChild(el); scrollB(); return id;
+}
+function removeEl(id){const el=document.getElementById(id);if(el)el.remove();}
+function addSugs(opts){
+  const el=document.createElement('div'); el.className='ch-sugs';
+  el.innerHTML=opts.map(o=>`<button class="ch-sug" onclick="sendQ('${escA(o)}')">${esc(o)}</button>`).join('');
+  body.appendChild(el); scrollB();
+}
+function scrollB(){setTimeout(()=>{body.scrollTop=body.scrollHeight;},60);}
+
+function doSend(){
+  const text=inp.value.trim(); if(!text)return;
+  inp.value=''; autoH(inp); btn.disabled=true;
+  addMsg(text,true);
+  const tid=addTyping();
+  setTimeout(()=>{
+    removeEl(tid);
+    const{reply,sugs}=getReply(text.toLowerCase());
+    addMsg(reply,false);
+    if(sugs&&sugs.length)addSugs(sugs);
+    btn.disabled=false; inp.focus();
+  },850+Math.random()*700);
+}
+function sendQ(t){inp.value=t;doSend();}
+
+/* ─── Réponses simulées basées sur le site Accor ─────────────── */
+function getReply(q){
+
+  if(/annul|remboursement|rembours|cancel|remboursable/.test(q))
+    return{reply:`Voici les conditions d'annulation Accor :\n\n📌 Tarif Flexible\nAnnulation gratuite jusqu'à 24h avant l'arrivée. Remboursement intégral sous 5 à 10 jours ouvrés sur votre mode de paiement.\n\n📌 Tarif Semi-flexible\nAnnulation sans frais jusqu'à 72h avant l'arrivée. Au-delà : 1 nuit est facturée.\n\n📌 Tarif Non-remboursable\nAucune modification ni annulation possible. Le montant total est débité à la réservation.\n\n💡 Pour annuler : connectez-vous sur all.accor.com → Mes réservations → Annuler, ou appelez le 0825 883 883 (7h–22h).`,
+      sugs:['Modifier ma réservation','Politique no-show','Contacter le service client']};
+
+  if(/modifi|changer|date|prolonger/.test(q)&&!/annul/.test(q))
+    return{reply:`Pour modifier une réservation Accor :\n\n✅ Tarif Flexible — modification possible jusqu'à 24h avant l'arrivée\n✅ Tarif Semi-flexible — modification jusqu'à 72h avant\n❌ Tarif Non-remboursable — aucune modification possible\n\nOù modifier :\n• 🌐 all.accor.com → Mes réservations\n• 📱 Application ALL (iOS / Android)\n• 📞 Service client : 0825 883 883\n\nMunissez-vous de votre numéro de réservation (format ACCOR-XXXXXXXX).`,
+      sugs:['Annuler une réservation','Politique d\'annulation','Contact service client']};
+
+  if(/programme|points|fidélité|fidelite|all/.test(q)&&!/marque|ibis|novotel|hotel|gold|silver|platinum|diamond/.test(q))
+    return{reply:`Le programme ALL (Accor Live Limitless) est gratuit et récompense chaque séjour 🌟\n\n🎯 Gagner des points :\n• 1 € dépensé = 25 points ALL\n• Valables hébergement, restauration, spa et partenaires\n\n🏆 5 statuts selon vos nuits par an :\n• Classic (0 nuit) — Tarifs membres exclusifs\n• Silver (10 nuits) — Early check-in\n• Gold (30 nuits) — Petit-déjeuner offert + surclassement\n• Platinum (60 nuits) — Welcome drink + conciergerie\n• Diamond (100 nuits) — Suite garantie + lounge\n\n💳 Utiliser vos points : nuits gratuites, upgrades, cash back ou expériences.`,
+      sugs:['Avantages statut Gold','Comment gagner plus de points ?','Partenaires ALL']};
+
+  if(/gold/.test(q))
+    return{reply:`Le statut Gold ALL s'obtient dès 30 nuits par an 💛\n\nAvantages inclus :\n• 🍳 Petit-déjeuner offert chaque matin (1 ou 2 personnes)\n• ⬆️ Surclassement selon disponibilité à l'arrivée\n• 🕐 Late check-out garanti jusqu'à 14h\n• 🛎️ Accès salon lounge dans les hôtels éligibles\n• 📞 Ligne prioritaire service client\n• 🎁 40% de bonus sur les points gagnés\n• 🎂 Cadeau de bienvenue offert le jour de votre anniversaire\n\nLe statut Gold est reconnu dans les 5 600+ hôtels Accor dans le monde.`,
+      sugs:['Passer au statut Platinum','Avantages programme ALL','Réserver avec mes points']};
+
+  if(/platinum/.test(q))
+    return{reply:`Le statut Platinum ALL s'obtient dès 60 nuits par an 🥈\n\nAvantages (en plus du Gold) :\n• 🛎️ Conciergerie dédiée 24h/24\n• 🥂 Welcome drink à chaque arrivée\n• ⬆️ Surclassement prioritaire garanti\n• ✅ Garantie de chambre jusqu'à 18h\n• 💰 60% de bonus sur les points gagnés\n• 🌐 Accès réseau lounge international\n\nIdéal pour les grands voyageurs d'affaires.`,
+      sugs:['Avantages Diamond','Avantages Gold','Programme ALL']};
+
+  if(/diamond/.test(q))
+    return{reply:`Le statut Diamond ALL est le niveau élite du programme, dès 100 nuits 💎\n\nAvantages exclusifs (en plus du Platinum) :\n• 🏰 Suite garantie dans les hôtels Luxury et Premium\n• 🚗 Transferts aéroport offerts (hôtels sélectionnés)\n• 🍾 Amenités VIP personnalisées à l'arrivée\n• 💳 Accès Priority Pass lounge aéroport\n• 🌐 Conciergerie mondiale personnelle 24h/24\n• 💰 80% de bonus sur les points gagnés\n\nMoins de 0,5% des membres ALL atteignent ce statut.`,
+      sugs:['Avantages Platinum','Programme ALL','Contacter la conciergerie']};
+
+  if(/silver/.test(q))
+    return{reply:`Le statut Silver ALL s'obtient dès 10 nuits par an 🥈\n\nAvantages :\n• 🕐 Early check-in selon disponibilité\n• 📞 Numéro dédié service client\n• 💰 15% de bonus sur les points gagnés\n• 🎁 Réductions sur les services à la carte\n\nC'est le premier statut de reconnaissance, parfait pour les voyageurs occasionnels.`,
+      sugs:['Passer au Gold','Programme ALL','Avantages Classic']};
+
+  if(/ibis|novotel|mercure|sofitel|pullman|raffles|fairmont|marque|différence|budget/.test(q))
+    return{reply:`Accor regroupe 45+ marques en 5 segments :\n\n💎 Luxury — Raffles, Fairmont, Sofitel\nSuites somptueuses, services ultra-personnalisés, adresses iconiques.\n\n✨ Lifestyle — Mama Shelter, The Hoxton, 25hours\nDesign distinctif, atmosphère unique, ancrage urbain fort.\n\n⭐ Premium — Pullman, Mövenpick, Swissôtel\nConfort supérieur, équipements business, gastronomie soignée.\n\n🏨 Midscale — Novotel, Mercure, Tribe\nExcellent rapport qualité-prix, idéal famille ou business.\n\n💰 Economy — ibis, ibis budget, ibis Styles\n• ibis = standard mondial fiable partout dans le monde\n• ibis budget = prix minimum, l'essentiel\n• ibis Styles = budget avec design et petit-déjeuner inclus`,
+      sugs:['Marques Luxury','Différences ibis / Novotel','Programme ALL dans toutes les marques']};
+
+  if(/check.in|check.out|heure|arrivée|départ|arriver|partir/.test(q))
+    return{reply:`Horaires standards dans les hôtels Accor :\n\n🕒 Check-in : à partir de 15h00\n🕓 Check-out : avant 12h00\n\nOptions selon votre statut ALL :\n• Classic / Silver — Early check-in sous réserve de disponibilité\n• Gold — Late check-out garanti jusqu'à 14h\n• Platinum — Garanti jusqu'à 18h\n• Diamond — Horaires flexibles selon hôtel\n\n💡 Check-in en ligne disponible dès J-3 via l'app ALL ou all.accor.com → clé digitale sur mobile dans les hôtels compatibles.`,
+      sugs:['Statut Gold','Check-in en ligne','Late check-out']};
+
+  if(/wifi|wi-fi|internet/.test(q))
+    return{reply:`Wi-Fi dans les hôtels Accor :\n\n📶 Wi-Fi gratuit inclus dans toutes les chambres et espaces communs.\n\nMembres ALL :\n• Connexion sans pub, sans interruption\n• Bande passante prioritaire (Gold et +)\n• Jusqu'à 5 appareils simultanés\n\n💼 Hôtels Premium et Luxury : Wi-Fi haut débit garanti (100 Mbps+) dans les chambres et salles de réunion.`,
+      sugs:['Équipements chambre','Statut Gold','Services inclus']};
+
+  if(/petit.dej|breakfast/.test(q))
+    return{reply:`Petit-déjeuner dans les hôtels Accor :\n\n🍳 Selon la marque :\n• ibis — Buffet à partir de 9 €\n• Novotel / Mercure — Buffet complet 15–22 €\n• Pullman / Sofitel — Brunch gastronomique 28–45 €\n• ibis Styles — Petit-déjeuner inclus dans le tarif\n\nMembres ALL :\n• Gold — Petit-déjeuner offert pour 1 personne\n• Platinum / Diamond — Offert pour 2 personnes\n\n💡 Peut être ajouté à la réservation jusqu'à la veille de l'arrivée sur all.accor.com.`,
+      sugs:['Avantages statut Gold','Restaurant sur place','Modifier ma réservation']};
+
+  if(/conseiller|humain|agent|personne|parler|assistance|aide|contact/.test(q))
+    return{reply:`Nos équipes sont disponibles pour vous aider 👋\n\n📞 France : 0825 883 883\nLundi–vendredi 7h–22h, week-ends 8h–20h\n\n🌍 International : +33 1 45 38 86 00\n\n💬 Chat en direct : all.accor.com → Centre d'aide\n\n📧 Formulaire en ligne : réponse sous 24–48h\n\n📱 Application ALL : rubrique "Aide" → chat 24h/24\n\nPour accélérer votre demande, munissez-vous de votre numéro de réservation.`,
+      sugs:['Annuler une réservation','Programme ALL','Centre d\'aide en ligne']};
+
+  if(/réservation|réserver|booking/.test(q))
+    return{reply:`Pour gérer vos réservations Accor :\n\n🌐 all.accor.com → "Mes réservations"\n📱 Application ALL (iOS & Android)\n📞 0825 883 883 (7h–22h)\n\nActions disponibles :\n✅ Modifier les dates (selon tarif)\n✅ Annuler et se faire rembourser (tarif flexible)\n✅ Ajouter services : petit-déj, parking, spa\n✅ Demander préférences : étage, vue, lit king\n✅ Check-in en ligne dès J-3\n\n💡 Référence réservation au format : ACCOR-XXXXXXXX`,
+      sugs:['Annuler une réservation','Politique d\'annulation','Contact service client']};
+
+  if(/parking|voiture|garage/.test(q))
+    return{reply:`Parking dans les hôtels Accor :\n\n🚗 La disponibilité varie selon l'hôtel :\n• Parking privé sécurisé (sur réservation)\n• Parking public partenaire à proximité\n• Service voiturier (hôtels Luxury/Premium)\n\nTarifs indicatifs :\n• ibis / Novotel — 10–25 €/nuit\n• Pullman / Sofitel — 25–50 €/nuit\n• Gratuit dans certains hôtels hors centres-villes\n\n💡 Réservez le parking à l'avance sur all.accor.com pour garantir une place, surtout en centre-ville.`,
+      sugs:['Modifier ma réservation','Services hôtel','Check-in en ligne']};
+
+  return{reply:`Merci pour votre question ! Je suis votre assistant ALL Accor, je peux vous aider sur :\n\n• 🏨 Réservations, modifications, annulations\n• ⭐ Programme ALL — points et statuts\n• 🏷️ Nos 45+ marques hôtelières\n• 🕐 Check-in/check-out et services\n• 📞 Contact et assistance\n\nComment puis-je vous aider précisément ?`,
+    sugs:['Annuler une réservation','Programme ALL','Nos marques','Statut Gold']};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<template>
+    <!-- ─── Bouton flottant ─────────────────────────────────── -->
+    <template lwc:if={isClosed}>
+        <button class="chat-fab" onclick={openChat} title="Assistant Accor">
+            <span class="chat-fab-icon">💬</span>
+            <span class="chat-fab-label">Aide</span>
+            <template lwc:if={hasUnread}>
+                <span class="chat-fab-badge">{unreadCount}</span>
+            </template>
+        </button>
+    </template>
+
+    <!-- ─── Panneau chat ────────────────────────────────────── -->
+    <template lwc:if={isOpen}>
+        <div class="chat-panel">
+
+            <!-- En-tête -->
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <div class="chat-avatar">
+                        <span class="chat-avatar-text">A</span>
+                        <span class="chat-avatar-dot"></span>
+                    </div>
+                    <div class="chat-header-info">
+                        <span class="chat-agent-name">{agentLabel}</span>
+                        <span class="chat-agent-status">En ligne · Réponse immédiate</span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="chat-icon-btn" onclick={minimizeChat} title="Réduire">—</button>
+                    <button class="chat-icon-btn" onclick={closeChat} title="Fermer">✕</button>
+                </div>
+            </div>
+
+            <!-- Corps : messages -->
+            <div class="chat-body" lwc:ref="chatBody">
+
+                <!-- Message de bienvenue -->
+                <template lwc:if={showWelcome}>
+                    <div class="chat-welcome">
+                        <div class="chat-welcome-logo">ALL</div>
+                        <p class="chat-welcome-text">Bonjour ! Je suis votre assistant Accor. Comment puis-je vous aider ?</p>
+                        <div class="chat-quick-replies">
+                            <template for:each={quickReplies} for:item="qr">
+                                <button key={qr.id}
+                                    class="quick-reply-btn"
+                                    data-text={qr.text}
+                                    onclick={handleQuickReply}>
+                                    {qr.label}
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Messages -->
+                <template for:each={messages} for:item="msg">
+                    <div key={msg.id} class={msg.wrapClass}>
+                        <template lwc:if={msg.isAgent}>
+                            <div class="msg-avatar-sm">A</div>
+                        </template>
+                        <div class={msg.bubbleClass}>
+                            <template lwc:if={msg.isLoading}>
+                                <div class="typing-indicator">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <span class="msg-text">{msg.text}</span>
+                            </template>
+                            <span class="msg-time">{msg.time}</span>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Suggestions rapides post-réponse -->
+                <template lwc:if={showPostReplies}>
+                    <div class="post-replies">
+                        <template for:each={postReplies} for:item="pr">
+                            <button key={pr.id}
+                                class="quick-reply-btn"
+                                data-text={pr.text}
+                                onclick={handleQuickReply}>
+                                {pr.label}
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+
+            <!-- Pied : saisie -->
+            <div class="chat-footer">
+                <template lwc:if={hasError}>
+                    <div class="chat-error">
+                        ⚠️ Connexion perdue. <button class="chat-retry" onclick={reconnect}>Réessayer</button>
+                    </div>
+                </template>
+                <div class="chat-input-row">
+                    <textarea
+                        class="chat-input"
+                        placeholder="Écrivez votre question..."
+                        value={inputText}
+                        onkeydown={handleKeyDown}
+                        oninput={handleInput}
+                        rows="1"
+                        disabled={isLoading}
+                    ></textarea>
+                    <button class="chat-send-btn"
+                        onclick={sendMessage}
+                        disabled={isSendDisabled}
+                        title="Envoyer">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+                <p class="chat-disclaimer">Propulsé par Agentforce · <button class="chat-link-sm" onclick={clearHistory}>Nouvelle conversation</button></p>
+            </div>
+
+        </div>
+    </template>
+
+    <!-- ─── Bulle minimisée ─────────────────────────────────── -->
+    <template lwc:if={isMinimized}>
+        <div class="chat-minimized" onclick={openChat}>
+            <div class="chat-min-header">
+                <div class="chat-avatar chat-avatar-sm">
+                    <span class="chat-avatar-text">A</span>
+                    <span class="chat-avatar-dot"></span>
+                </div>
+                <span class="chat-min-label">{agentLabel}</span>
+                <button class="chat-icon-btn" onclick={closeFromMinimized}>✕</button>
+            </div>
+        </div>
+    </template>
+</template>

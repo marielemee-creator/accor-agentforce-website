@@ -1,0 +1,387 @@
+<template>
+    <div class="accor-page">
+
+        <!-- ═══════════════════════════════════════════════════════ HEADER -->
+        <header class="all-header">
+            <div class="header-inner">
+                <!-- Logo ALL -->
+                <div class="header-logo">
+                    <div class="all-logo-svg" title="ALL - Accor Live Limitless">
+                        <svg viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ALL Accor Live Limitless">
+                            <text x="0" y="38" font-family="Georgia,serif" font-size="42" font-weight="700" fill="#1A1A1A" letter-spacing="-1">ALL</text>
+                            <text x="0" y="47" font-family="Arial,sans-serif" font-size="7" fill="#666" letter-spacing="2.5">ACCOR LIVE LIMITLESS</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Navigation principale -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <button class="nav-link" data-menu="sejours" onclick={handleNavClick}>
+                                Séjours
+                                <span class="nav-chevron">▾</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-menu="fidelite" onclick={handleNavClick}>
+                                Programme fidélité
+                                <span class="nav-chevron">▾</span>
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link">Bons plans</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link">Restaurants</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link">Spa</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link">Partenaires</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link">Réunions</button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Actions header -->
+                <div class="header-actions">
+                    <button class="btn-lang">🌐 FR</button>
+                    <button class="btn-secondary-sm">Mon compte</button>
+                    <button class="btn-primary-sm" onclick={handleReservationClick}>Réserver</button>
+                </div>
+            </div>
+
+            <!-- Mega-menu Séjours -->
+            <template lwc:if={showSejoursMenu}>
+                <div class="mega-menu">
+                    <div class="mega-menu-inner">
+                        <div class="mega-col">
+                            <p class="mega-col-title">Explorer</p>
+                            <ul>
+                                <li><button class="mega-link">Hôtels &amp; Resorts</button></li>
+                                <li><button class="mega-link">Vol + Hôtel</button></li>
+                                <li><button class="mega-link">Chambre en journée</button></li>
+                                <li><button class="mega-link">Expériences</button></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-col-title">Nos marques</p>
+                            <ul>
+                                <li><button class="mega-link">Luxury — Raffles, Sofitel, Fairmont</button></li>
+                                <li><button class="mega-link">Premium — Pullman, Mövenpick</button></li>
+                                <li><button class="mega-link">Midscale — Novotel, Mercure</button></li>
+                                <li><button class="mega-link">Economy — ibis, ibis budget</button></li>
+                                <li><button class="mega-link">Lifestyle — Mama Shelter, The Hoxton</button></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-col-title">Destinations</p>
+                            <ul>
+                                <li><button class="mega-link">Paris</button></li>
+                                <li><button class="mega-link">Barcelone</button></li>
+                                <li><button class="mega-link">Dubaï</button></li>
+                                <li><button class="mega-link">Bali</button></li>
+                                <li><button class="mega-link">New York</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Mega-menu Programme fidélité -->
+            <template lwc:if={showFideliteMenu}>
+                <div class="mega-menu">
+                    <div class="mega-menu-inner">
+                        <div class="mega-col">
+                            <p class="mega-col-title">Mon statut</p>
+                            <ul>
+                                <li><button class="mega-link">Classic</button></li>
+                                <li><button class="mega-link">Silver — 10 nuits</button></li>
+                                <li><button class="mega-link">Gold — 30 nuits</button></li>
+                                <li><button class="mega-link">Platinum — 60 nuits</button></li>
+                                <li><button class="mega-link">Diamond — 26 000 pts</button></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-col-title">Mes points</p>
+                            <ul>
+                                <li><button class="mega-link">Gagner des points</button></li>
+                                <li><button class="mega-link">Utiliser mes points</button></li>
+                                <li><button class="mega-link">Partenaires</button></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-col-title">Abonnements</p>
+                            <ul>
+                                <li><button class="mega-link">ALL Accor+ Voyager</button></li>
+                                <li><button class="mega-link">ALL Accor+ ibis</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════════════ HERO -->
+        <section class="hero-section">
+            <div class="hero-bg">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Réservez au meilleur prix</h1>
+                <p class="hero-subtitle">Plus de 5 100 hôtels dans plus de 110 pays</p>
+
+                <!-- Barre de recherche -->
+                <div class="search-bar">
+                    <div class="search-tabs">
+                        <button class="search-tab active">Hôtels</button>
+                        <button class="search-tab">Vol + Hôtel</button>
+                        <button class="search-tab">Expériences</button>
+                    </div>
+                    <div class="search-form">
+                        <div class="search-field search-destination">
+                            <span class="search-field-icon">📍</span>
+                            <div class="search-field-content">
+                                <label>Destination</label>
+                                <input type="text" placeholder="Ville, hôtel, marque..." value={destination} oninput={handleDestinationInput}/>
+                            </div>
+                        </div>
+                        <div class="search-divider"></div>
+                        <div class="search-field search-dates">
+                            <span class="search-field-icon">📅</span>
+                            <div class="search-field-content">
+                                <label>Arrivée</label>
+                                <input type="date" value={checkIn} oninput={handleCheckInInput}/>
+                            </div>
+                        </div>
+                        <div class="search-divider"></div>
+                        <div class="search-field search-dates">
+                            <span class="search-field-icon">📅</span>
+                            <div class="search-field-content">
+                                <label>Départ</label>
+                                <input type="date" value={checkOut} oninput={handleCheckOutInput}/>
+                            </div>
+                        </div>
+                        <div class="search-divider"></div>
+                        <div class="search-field search-guests">
+                            <span class="search-field-icon">👤</span>
+                            <div class="search-field-content">
+                                <label>Voyageurs</label>
+                                <button class="guests-btn" onclick={handleGuestsClick}>{guestsLabel}</button>
+                            </div>
+                        </div>
+                        <button class="search-btn" onclick={handleSearch}>
+                            <span class="search-btn-icon">🔍</span>
+                            Rechercher
+                        </button>
+                    </div>
+                    <div class="search-options">
+                        <label class="search-checkbox">
+                            <input type="checkbox" checked={usePoints}/>
+                            Utiliser mes points
+                        </label>
+                        <button class="search-link">+ Critères avancés</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ PROMO BANNER -->
+        <section class="promo-banner">
+            <div class="container">
+                <div class="promo-banner-inner">
+                    <div class="promo-badge">OFFRE EXCLUSIVE</div>
+                    <p class="promo-text">Réservez directement sur ALL et économisez jusqu'à <strong>15%</strong> avec le programme ALL Accor+</p>
+                    <button class="btn-outline">Découvrir l'offre</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ DESTINATIONS VEDETTES -->
+        <section class="section destinations-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Destinations tendance</h2>
+                    <button class="section-link">Voir toutes les destinations →</button>
+                </div>
+                <div class="destinations-grid">
+                    <template for:each={destinations} for:item="dest">
+                        <div key={dest.id} class="dest-card" onclick={handleDestCardClick} data-dest={dest.name}>
+                            <div class="dest-card-img" style={dest.bgStyle}>
+                                <div class="dest-card-overlay"></div>
+                                <div class="dest-card-info">
+                                    <span class="dest-card-tag">{dest.tag}</span>
+                                    <h3 class="dest-card-name">{dest.name}</h3>
+                                    <p class="dest-card-price">À partir de <strong>{dest.price}</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ MARQUES -->
+        <section class="section brands-section">
+            <div class="container">
+                <h2 class="section-title">Nos marques pour tous les voyages</h2>
+                <div class="brands-tabs">
+                    <template for:each={brandCategories} for:item="cat">
+                        <button key={cat.id}
+                            class={cat.tabClass}
+                            data-cat={cat.id}
+                            onclick={handleBrandCatClick}>
+                            {cat.label}
+                        </button>
+                    </template>
+                </div>
+                <div class="brands-grid">
+                    <template for:each={activeBrands} for:item="brand">
+                        <div key={brand.id} class="brand-card">
+                            <div class="brand-card-logo">{brand.initials}</div>
+                            <div class="brand-card-info">
+                                <h4 class="brand-card-name">{brand.name}</h4>
+                                <p class="brand-card-desc">{brand.desc}</p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ ALL PROGRAM -->
+        <section class="section all-program-section">
+            <div class="container">
+                <div class="all-program-inner">
+                    <div class="all-program-text">
+                        <div class="all-program-badge">Programme fidélité</div>
+                        <h2 class="all-program-title">ALL — Accor Live Limitless</h2>
+                        <p class="all-program-sub">De Classic à Diamond, chaque nuit compte. Profitez d'avantages exclusifs dans plus de 5 100 hôtels.</p>
+                        <div class="all-program-statuts">
+                            <template for:each={allStatuts} for:item="s">
+                                <div key={s.id} class="statut-pill" style={s.style}>{s.label}</div>
+                            </template>
+                        </div>
+                        <div class="all-program-ctas">
+                            <button class="btn-primary">Rejoindre ALL gratuitement</button>
+                            <button class="btn-outline">Découvrir les avantages</button>
+                        </div>
+                    </div>
+                    <div class="all-program-card">
+                        <div class="membership-card">
+                            <div class="mc-header">
+                                <span class="mc-logo">ALL</span>
+                                <span class="mc-statut">GOLD</span>
+                            </div>
+                            <div class="mc-name">Jean Dupont</div>
+                            <div class="mc-points">
+                                <span class="mc-pts-value">12 450</span>
+                                <span class="mc-pts-label">points Reward</span>
+                            </div>
+                            <div class="mc-footer">
+                                <span>30 nuits cette année</span>
+                                <span>⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ OFFRES SPÉCIALES -->
+        <section class="section offers-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Offres du moment</h2>
+                    <button class="section-link">Toutes les offres →</button>
+                </div>
+                <div class="offers-grid">
+                    <template for:each={offers} for:item="offer">
+                        <div key={offer.id} class="offer-card">
+                            <div class="offer-card-img" style={offer.bgStyle}>
+                                <span class="offer-badge">{offer.badge}</span>
+                            </div>
+                            <div class="offer-card-body">
+                                <div class="offer-brand">{offer.brand}</div>
+                                <h4 class="offer-title">{offer.title}</h4>
+                                <p class="offer-location">📍 {offer.location}</p>
+                                <div class="offer-footer">
+                                    <div class="offer-price">
+                                        <span class="offer-price-from">À partir de</span>
+                                        <span class="offer-price-value">{offer.price}</span>
+                                        <span class="offer-price-unit">/nuit</span>
+                                    </div>
+                                    <button class="btn-primary-sm">Réserver</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════ FOOTER -->
+        <footer class="all-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">ALL</div>
+                        <p class="footer-tagline">Accor Live Limitless</p>
+                        <div class="footer-socials">
+                            <button class="social-btn">f</button>
+                            <button class="social-btn">in</button>
+                            <button class="social-btn">▶</button>
+                            <button class="social-btn">📷</button>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <p class="footer-col-title">Hôtels</p>
+                        <ul class="footer-links">
+                            <li><button class="footer-link">Nos marques</button></li>
+                            <li><button class="footer-link">Destinations</button></li>
+                            <li><button class="footer-link">Offres spéciales</button></li>
+                            <li><button class="footer-link">Voyages d'affaires</button></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <p class="footer-col-title">Programme ALL</p>
+                        <ul class="footer-links">
+                            <li><button class="footer-link">Rejoindre</button></li>
+                            <li><button class="footer-link">Statuts &amp; avantages</button></li>
+                            <li><button class="footer-link">Points Reward</button></li>
+                            <li><button class="footer-link">Partenaires</button></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <p class="footer-col-title">Aide</p>
+                        <ul class="footer-links">
+                            <li><button class="footer-link">FAQ</button></li>
+                            <li><button class="footer-link">Gérer ma réservation</button></li>
+                            <li><button class="footer-link">Contactez-nous</button></li>
+                            <li><button class="footer-link">Conditions générales</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 Accor. Tous droits réservés.</p>
+                    <div class="footer-legal">
+                        <button class="footer-link-sm">Mentions légales</button>
+                        <button class="footer-link-sm">Données personnelles</button>
+                        <button class="footer-link-sm">Cookies</button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ═══════════════════════════════════════════════════════ CHAT WIDGET -->
+        <c-accor-chat-widget
+            agent-api-name="Accor_Help_Agent"
+            agent-label="Assistant Accor"
+        ></c-accor-chat-widget>
+
+    </div>
+</template>
